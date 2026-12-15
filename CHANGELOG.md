@@ -7,3 +7,6 @@ Added native Renderer implementation, bundled protocol, fixed read-only IPC, exa
 
 ## Wave 03 – native lock replay
 Verified Wave 02 core and X11 logs, persisted the exact generated desktop lock, added bounded Wayland/Windows/macOS build and smoke checks, guarded smoke completion and script scheduling failure. See docs/WAVE-03.md; new head results pending.
+
+## Wave 04 – stronger smoke and Windows diagnostics
+Verified previous X11, Wayland and macOS native runs and Windows build; Windows runtime timed out. Added bounded per-view signal admission, six policy tests, DOM and browser-negative probes, startup/teardown diagnostics and independent watchdog. See docs/WAVE-04.md. New head pending.

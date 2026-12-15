@@ -1,4 +1,4 @@
-use crate::{Capabilities, Error};
+use crate::{Capabilities, Error, MAX_REQUEST_BYTES};
 pub const UNIX_URL: &str = "orion://localhost/";
 pub const WINDOWS_URL: &str = "http://orion.localhost/";
 pub const MAX_PER_SECOND: u8 = 8;
@@ -8,12 +8,31 @@ pub fn trusted_url(url: &str) -> bool {
 #[derive(Default)]
 pub struct Gate { second: u64, used: u8 }
 impl Gate {
-    pub fn invoke(&mut self, url: &str, body: &str, second: u64) -> Result<&'static str, Error> {
+    pub fn admit(&mut self, url: &str, body: &str, second: u64) -> Result<(), Error> {
         if second < self.second { return Err(Error::Denied); }
         if second > self.second { self.second = second; self.used = 0; }
         if self.used >= MAX_PER_SECOND { return Err(Error::Denied); }
         self.used += 1;
         if !trusted_url(url) { return Err(Error::Denied); }
+        if body.len() > MAX_REQUEST_BYTES { return Err(Error::Oversize); }
+        Ok(())
+    }
+    pub fn invoke(&mut self, url: &str, body: &str, second: u64) -> Result<&'static str, Error> {
+        self.admit(url, body, second)?;
         Capabilities::read_only().dispatch(body)
+    }
+}
+
+/// One-shot, fixed-slot event admission. No renderer-controlled allocation.
+/// Each signal can enter the native event loop at most once per view.
+#[derive(Default)]
+pub struct EventBudget { seen: u8 }
+impl EventBudget {
+    pub fn claim(&mut self, slot: u8) -> bool {
+        if slot >= 8 { return false; }
+        let bit = 1u8 << slot;
+        if self.seen & bit != 0 { return false; }
+        self.seen |= bit;
+        true
     }
 }

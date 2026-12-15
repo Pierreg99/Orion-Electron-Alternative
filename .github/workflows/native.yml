@@ -29,7 +29,7 @@ jobs:
         run: |
           set -o pipefail
           GDK_BACKEND=x11 timeout 40s xvfb-run -a desktop/target/debug/orion-desktop --smoke | tee /tmp/orion-smoke.log
-          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_NATIVE_SMOKE_OK'; do
+          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_DOM_CONFIRMED' 'ORION_FRAME_CSP_OBSERVED' 'ORION_NAVIGATION_DENIED' 'ORION_NATIVE_SMOKE_OK'; do
             test "$(grep -Fxc "$marker" /tmp/orion-smoke.log)" = 1
           done
       - name: Native GUI smoke (Wayland headless)
@@ -48,7 +48,7 @@ jobs:
           test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
           unset DISPLAY
           GDK_BACKEND=wayland timeout 40s desktop/target/debug/orion-desktop --smoke | tee /tmp/orion-wayland.log
-          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_NATIVE_SMOKE_OK'; do
+          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_DOM_CONFIRMED' 'ORION_FRAME_CSP_OBSERVED' 'ORION_NAVIGATION_DENIED' 'ORION_NATIVE_SMOKE_OK'; do
             test "$(grep -Fxc "$marker" /tmp/orion-wayland.log)" = 1
           done
   windows:
@@ -69,15 +69,15 @@ jobs:
         run: |
           $p = Start-Process -FilePath (Resolve-Path desktop/target/debug/orion-desktop.exe) -ArgumentList '--smoke' -PassThru -RedirectStandardOutput orion-out.log -RedirectStandardError orion-err.log
           try {
-            if (-not $p.WaitForExit(40000)) { $p.Kill(); throw 'Native smoke timeout' }
+            if (-not $p.WaitForExit(40000)) { $p.Kill(); $p.WaitForExit(); throw 'Native smoke timeout' }
             $p.Refresh()
             Get-Content orion-out.log
             Get-Content orion-err.log
             if ($p.ExitCode -ne 0) { throw "Native smoke exit $($p.ExitCode)" }
-            foreach ($m in @('ORION_IPC Ping','ORION_IPC Version','ORION_IPC Rejected','ORION_NATIVE_SMOKE_OK')) {
+            foreach ($m in @('ORION_IPC Ping','ORION_IPC Version','ORION_IPC Rejected','ORION_DOM_CONFIRMED','ORION_FRAME_CSP_OBSERVED','ORION_NAVIGATION_DENIED','ORION_NATIVE_SMOKE_OK')) {
               if (@(Get-Content orion-out.log | Where-Object { $_ -ceq $m }).Count -ne 1) { throw "Missing or duplicate marker $m" }
             }
-          } finally { if (-not $p.HasExited) { $p.Kill() } }
+          } finally { if (-not $p.HasExited) { $p.Kill() }; Get-Content orion-out.log -ErrorAction SilentlyContinue; Get-Content orion-err.log -ErrorAction SilentlyContinue }
   macos:
     runs-on: macos-latest
     timeout-minutes: 18
@@ -90,6 +90,6 @@ jobs:
         run: |
           set -o pipefail
           desktop/target/debug/orion-desktop --smoke | tee /tmp/orion-smoke.log
-          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_NATIVE_SMOKE_OK'; do
+          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_DOM_CONFIRMED' 'ORION_FRAME_CSP_OBSERVED' 'ORION_NAVIGATION_DENIED' 'ORION_NATIVE_SMOKE_OK'; do
             test "$(grep -Fxc "$marker" /tmp/orion-smoke.log)" = 1
           done
