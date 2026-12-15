@@ -1,5 +1,12 @@
-name: Orion native opt-in
+name: Orion native Linux
 on:
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - 'src/**'
+      - 'studio/**'
+      - 'Cargo.toml'
+      - '.github/workflows/native.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,8 +16,25 @@ concurrency:
 jobs:
   linux:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
-      - run: cargo check --manifest-path desktop/Cargo.toml
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev xvfb xauth
+      - name: Resolve native lockfile if absent
+        run: |
+          if [ ! -f desktop/Cargo.lock ]; then
+            cargo generate-lockfile --manifest-path desktop/Cargo.toml
+            echo ORION_LOCK_BEGIN
+            cat desktop/Cargo.lock
+            echo ORION_LOCK_END
+            sha256sum desktop/Cargo.lock
+          fi
+      - run: cargo build --locked --manifest-path desktop/Cargo.toml
+      - name: Native GUI smoke (X11)
+        run: |
+          set -o pipefail
+          GDK_BACKEND=x11 timeout 40s xvfb-run -a desktop/target/debug/orion-desktop --smoke | tee /tmp/orion-smoke.log
+          grep -Fx 'ORION_IPC Ping' /tmp/orion-smoke.log
+          grep -Fx 'ORION_IPC Version' /tmp/orion-smoke.log
+          grep -Fx 'ORION_IPC Rejected' /tmp/orion-smoke.log
+          grep -Fx 'ORION_NATIVE_SMOKE_OK' /tmp/orion-smoke.log

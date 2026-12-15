@@ -48,3 +48,5 @@ pub fn start_renderer(renderer: &mut dyn Renderer) -> Result<(), Error> {
     if renderer.abi() != RENDERER_ABI { return Err(Error::Incompatible); }
     renderer.start()
 }
+
+pub mod native_gate;
