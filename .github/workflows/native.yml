@@ -1,0 +1,16 @@
+name: Orion native opt-in
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orion-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+      - run: cargo check --manifest-path desktop/Cargo.toml

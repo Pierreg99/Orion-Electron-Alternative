@@ -1,0 +1,21 @@
+name: Orion core
+on:
+  pull_request:
+    paths-ignore: ['docs/**', 'assets/**', 'README.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orion-core-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: rustc --version && cargo --version && node --version
+      - run: cargo test --locked --offline
+      - run: cargo build --locked --offline
+      - run: cargo run --locked --offline -- demo
+      - run: node sdk/bridge.test.mjs

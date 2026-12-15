@@ -1,0 +1,13 @@
+[package]
+name = "orion-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Bounded Orion runtime foundation"
+
+[[bin]]
+name = "orion"
+path = "src/main.rs"
+
+[workspace]
+exclude = ["desktop"]

@@ -1,0 +1,10 @@
+[package]
+name = "orion-desktop"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tao = "=0.34.4"
+wry = "=0.54.0"
+
+[workspace]
