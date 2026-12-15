@@ -1,6 +1,6 @@
 # Orion ULTRA – 100-phase register
 
-States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrated in the baseline inventory, source inspection or core CI run 49443901280; not product/release acceptance. `IMPLEMENTED_UNVERIFIED` means source exists but native gate is unverified. `OPEN` is unimplemented. Wave 02 source update: 12 accepted; 9 implemented/unverified (011, 012, 013, 017, 020, 021, 022, 023, 025); 79 open. Native evidence pending.
+States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrated in the baseline inventory, source inspection or core CI run 49443901280; not product/release acceptance. `IMPLEMENTED_UNVERIFIED` means source exists but native gate is unverified. `OPEN` is unimplemented. Wave 03 baseline: 19 accepted (12 Wave 01 + 7 narrow Wave 02 gates); 6 implemented/unverified (014, 015, 016, 017, 025, 091); 75 open. New platform replay pending. Acceptance is not release readiness.
 
 ## Foundation
 
@@ -16,21 +16,21 @@ States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrate
 - 010 | ACCEPTED_WAVE01 | Verify core CI | Gate: demonstrate the named result with reproducible evidence.
 ## Desktop
 
-- 011 | IMPLEMENTED_UNVERIFIED | Create Wry/Tao adapter | Gate: demonstrate the named result with reproducible evidence.
-- 012 | IMPLEMENTED_UNVERIFIED | Render bundled dashboard | Gate: demonstrate the named result with reproducible evidence.
-- 013 | IMPLEMENTED_UNVERIFIED | Verify Linux X11 build | Gate: demonstrate the named result with reproducible evidence.
-- 014 | OPEN | Verify Windows WebView2 build | Gate: demonstrate the named result with reproducible evidence.
-- 015 | OPEN | Verify macOS WKWebView build | Gate: demonstrate the named result with reproducible evidence.
-- 016 | OPEN | Exercise Wayland adapter | Gate: demonstrate the named result with reproducible evidence.
+- 011 | ACCEPTED_WAVE02 | Create Wry/Tao adapter | Gate: demonstrate the named result with reproducible evidence.
+- 012 | ACCEPTED_WAVE02 | Render bundled dashboard | Gate: demonstrate the named result with reproducible evidence.
+- 013 | ACCEPTED_WAVE02 | Verify Linux X11 build | Gate: demonstrate the named result with reproducible evidence.
+- 014 | IMPLEMENTED_UNVERIFIED | Verify Windows WebView2 build | Gate: demonstrate the named result with reproducible evidence.
+- 015 | IMPLEMENTED_UNVERIFIED | Verify macOS WKWebView build | Gate: demonstrate the named result with reproducible evidence.
+- 016 | IMPLEMENTED_UNVERIFIED | Exercise Wayland adapter | Gate: demonstrate the named result with reproducible evidence.
 - 017 | IMPLEMENTED_UNVERIFIED | Implement window lifecycle events | Gate: demonstrate the named result with reproducible evidence.
 - 018 | OPEN | Add multi-window routing | Gate: demonstrate the named result with reproducible evidence.
 - 019 | OPEN | Add native menus and tray | Gate: demonstrate the named result with reproducible evidence.
-- 020 | IMPLEMENTED_UNVERIFIED | Verify native UI smoke tests | Gate: demonstrate the named result with reproducible evidence.
+- 020 | ACCEPTED_WAVE02 | Verify native UI smoke tests | Gate: demonstrate the named result with reproducible evidence.
 ## Security
 
-- 021 | IMPLEMENTED_UNVERIFIED | Define trusted origin policy | Gate: demonstrate the named result with reproducible evidence.
-- 022 | IMPLEMENTED_UNVERIFIED | Connect native IPC transport | Gate: demonstrate the named result with reproducible evidence.
-- 023 | IMPLEMENTED_UNVERIFIED | Bind permissions to native window | Gate: demonstrate the named result with reproducible evidence.
+- 021 | ACCEPTED_WAVE02 | Define trusted origin policy | Gate: demonstrate the named result with reproducible evidence.
+- 022 | ACCEPTED_WAVE02 | Connect native IPC transport | Gate: demonstrate the named result with reproducible evidence.
+- 023 | ACCEPTED_WAVE02 | Bind permissions to native window | Gate: demonstrate the named result with reproducible evidence.
 - 024 | OPEN | Validate structured payload schema | Gate: demonstrate the named result with reproducible evidence.
 - 025 | IMPLEMENTED_UNVERIFIED | Bound queues and rate | Gate: demonstrate the named result with reproducible evidence.
 - 026 | OPEN | Add navigation and popup tests | Gate: demonstrate the named result with reproducible evidence.
@@ -112,7 +112,7 @@ States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrate
 - 090 | OPEN | Cross-repo integration tests | Gate: demonstrate the named result with reproducible evidence.
 ## Release
 
-- 091 | OPEN | Create dependency lockfiles for native host | Gate: demonstrate the named result with reproducible evidence.
+- 091 | IMPLEMENTED_UNVERIFIED | Create dependency lockfiles for native host | Gate: demonstrate the named result with reproducible evidence.
 - 092 | OPEN | Generate complete SBOM | Gate: demonstrate the named result with reproducible evidence.
 - 093 | OPEN | Audit dependencies and licenses | Gate: demonstrate the named result with reproducible evidence.
 - 094 | OPEN | Add fuzz targets | Gate: demonstrate the named result with reproducible evidence.

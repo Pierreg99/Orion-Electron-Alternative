@@ -58,7 +58,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     start_renderer(&mut renderer).map_err(|e| format!("start: {e:?}"))?;
     let deadline = Instant::now() + Duration::from_secs(25);
     let mut observed = (false,false,false);
+    let mut finished = false;
     event_loop.run(move |event, _, flow| {
+        if finished { *flow = ControlFlow::Exit; return; }
         *flow = if smoke { ControlFlow::WaitUntil(deadline) } else { ControlFlow::Wait };
         match event {
             Event::UserEvent(signal) => {
@@ -68,7 +70,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     Signal::Rejected => (&mut observed.2, "document.getElementById('denied').textContent='denied'"),
                 };
                 if !*flag {
-                    if let Some(view) = &renderer.webview { if let Err(e) = view.evaluate_script(script) { eprintln!("script: {e}"); } }
+                    if let Some(view) = &renderer.webview {
+                        if let Err(e) = view.evaluate_script(script) {
+                            eprintln!("script: {e}");
+                            if smoke { std::process::exit(4); }
+                            return;
+                        }
+                    } else { if smoke { std::process::exit(4); } return; }
                     *flag = true;
                     println!("ORION_IPC {signal:?}");
                 }
@@ -81,6 +89,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             _ => {}
         }
         if smoke && observed == (true,true,true) {
+            finished = true;
             println!("ORION_NATIVE_SMOKE_OK");
             renderer.stop();
             *flow = ControlFlow::Exit;

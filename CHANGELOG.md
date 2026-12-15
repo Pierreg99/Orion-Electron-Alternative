@@ -4,3 +4,6 @@ Added dependency-free Rust runtime source, bounded dispatcher, headless lifecycl
 
 ## Wave 02 – native renderer
 Added native Renderer implementation, bundled protocol, fixed read-only IPC, exact origin gate and bounded rate, GTK/X11 smoke workflow and eight additional core policy tests. Verification pending; see docs/WAVE-02.md.
+
+## Wave 03 – native lock replay
+Verified Wave 02 core and X11 logs, persisted the exact generated desktop lock, added bounded Wayland/Windows/macOS build and smoke checks, guarded smoke completion and script scheduling failure. See docs/WAVE-03.md; new head results pending.
