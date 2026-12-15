@@ -1,19 +1,19 @@
 # Orion ULTRA – 100-phase register
 
-States: `IMPLEMENTED_UNVERIFIED` means source exists, not acceptance. `OPEN` is unimplemented; CI is independently checked. No phase is accepted merely because a file exists.
+States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrated in the baseline inventory, source inspection or core CI run 49443901280; not product/release acceptance. `IMPLEMENTED_UNVERIFIED` means source exists but native gate is unverified. `OPEN` is unimplemented. 12 accepted, 2 implemented/unverified, 86 open.
 
 ## Foundation
 
-- 001 | IMPLEMENTED_UNVERIFIED | Pin baseline | Gate: demonstrate the named result with reproducible evidence.
-- 002 | IMPLEMENTED_UNVERIFIED | Document architecture decision | Gate: demonstrate the named result with reproducible evidence.
-- 003 | IMPLEMENTED_UNVERIFIED | Create dependency-free Rust core | Gate: demonstrate the named result with reproducible evidence.
-- 004 | IMPLEMENTED_UNVERIFIED | Define renderer ABI v1 | Gate: demonstrate the named result with reproducible evidence.
-- 005 | IMPLEMENTED_UNVERIFIED | Implement headless renderer | Gate: demonstrate the named result with reproducible evidence.
-- 006 | IMPLEMENTED_UNVERIFIED | Bound IPC wire format | Gate: demonstrate the named result with reproducible evidence.
-- 007 | IMPLEMENTED_UNVERIFIED | Enforce explicit command capabilities | Gate: demonstrate the named result with reproducible evidence.
-- 008 | IMPLEMENTED_UNVERIFIED | Implement runtime CLI | Gate: demonstrate the named result with reproducible evidence.
-- 009 | IMPLEMENTED_UNVERIFIED | Add core regression tests | Gate: demonstrate the named result with reproducible evidence.
-- 010 | OPEN | Verify core CI | Gate: demonstrate the named result with reproducible evidence.
+- 001 | ACCEPTED_WAVE01 | Pin baseline | Gate: demonstrate the named result with reproducible evidence.
+- 002 | ACCEPTED_WAVE01 | Document architecture decision | Gate: demonstrate the named result with reproducible evidence.
+- 003 | ACCEPTED_WAVE01 | Create dependency-free Rust core | Gate: demonstrate the named result with reproducible evidence.
+- 004 | ACCEPTED_WAVE01 | Define renderer ABI v1 | Gate: demonstrate the named result with reproducible evidence.
+- 005 | ACCEPTED_WAVE01 | Implement headless renderer | Gate: demonstrate the named result with reproducible evidence.
+- 006 | ACCEPTED_WAVE01 | Bound IPC wire format | Gate: demonstrate the named result with reproducible evidence.
+- 007 | ACCEPTED_WAVE01 | Enforce explicit command capabilities | Gate: demonstrate the named result with reproducible evidence.
+- 008 | ACCEPTED_WAVE01 | Implement runtime CLI | Gate: demonstrate the named result with reproducible evidence.
+- 009 | ACCEPTED_WAVE01 | Add core regression tests | Gate: demonstrate the named result with reproducible evidence.
+- 010 | ACCEPTED_WAVE01 | Verify core CI | Gate: demonstrate the named result with reproducible evidence.
 ## Desktop
 
 - 011 | IMPLEMENTED_UNVERIFIED | Create Wry/Tao adapter | Gate: demonstrate the named result with reproducible evidence.
@@ -41,8 +41,8 @@ States: `IMPLEMENTED_UNVERIFIED` means source exists, not acceptance. `OPEN` is 
 ## Compatibility
 
 - 031 | OPEN | Define Electron migration matrix | Gate: demonstrate the named result with reproducible evidence.
-- 032 | IMPLEMENTED_UNVERIFIED | Implement injected invoke bridge | Gate: demonstrate the named result with reproducible evidence.
-- 033 | IMPLEMENTED_UNVERIFIED | Verify JS bridge regressions | Gate: demonstrate the named result with reproducible evidence.
+- 032 | ACCEPTED_WAVE01 | Implement injected invoke bridge | Gate: demonstrate the named result with reproducible evidence.
+- 033 | ACCEPTED_WAVE01 | Verify JS bridge regressions | Gate: demonstrate the named result with reproducible evidence.
 - 034 | OPEN | Implement event subscriptions | Gate: demonstrate the named result with reproducible evidence.
 - 035 | OPEN | Implement app lifecycle facade | Gate: demonstrate the named result with reproducible evidence.
 - 036 | OPEN | Implement BrowserWindow subset | Gate: demonstrate the named result with reproducible evidence.
