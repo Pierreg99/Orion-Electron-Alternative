@@ -40,3 +40,6 @@ mod tests {
         assert_eq!(dispatch("shell.exec", &["shell.exec"]), Err(Error::UnknownMethod));
     }
 }
+
+pub mod wire;
+pub mod window;
