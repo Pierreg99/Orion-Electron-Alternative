@@ -5,7 +5,7 @@
 
 [![Core CI](https://github.com/Pierreg99/Orion-Electron-Alternative/actions/workflows/core.yml/badge.svg)](https://github.com/Pierreg99/Orion-Electron-Alternative/actions/workflows/core.yml)
 
-[Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE.md) · [Masterclass DE](docs/MASTERCLASS-DE.md) · [Masterclass EN](docs/MASTERCLASS-EN.md)
+[Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md) · [Master Handoff](docs/HANDOFF.md) · [Delivery Plan](docs/ROADMAP-PLAN.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE.md) · [Masterclass DE](docs/MASTERCLASS-DE.md) · [Masterclass EN](docs/MASTERCLASS-EN.md)
 
 <img src="assets/runtime.svg" width="42" alt="Runtime"/> **Unified foundation** — Astra renderer, bounded native IPC and CLI plus OMEGA lexical asset validation, binary wire codec and platform-neutral window contract.
 
@@ -20,7 +20,7 @@ Native prototype (separate dependencies; Linux X11 requires GTK3/WebKitGTK 4.1; 
 ```sh
 cargo run --locked --manifest-path desktop/Cargo.toml
 ```
-Historical Wave 03: Linux X11, headless Wayland and macOS native smoke passed; Windows built but timed out. Unified revision remains unverified until its CI passes. Native IPC is read-only; no Node integration, shell execution or filesystem access. Not a drop-in replacement. No CEF, WASM execution, mobile, installer or signed update implementation yet. No measured performance claims.
+Verified Wave 05 (0974254e): Windows, macOS, Linux X11 and headless Wayland native smoke passed. Wave 06 (c055efe8): 49 Rust tests and 8 JS assertions per platform, Windows native smoke passed; Linux interactive and macOS replay pending at the handoff snapshot. See [current evidence and blockers](docs/HANDOFF.md). Native IPC is read-only; no Node integration, shell execution or filesystem access. Not a drop-in replacement. No CEF, WASM execution, mobile, installer or signed update implementation yet. No measured performance claims.
 
 [Report an issue](https://github.com/Pierreg99/Orion-Electron-Alternative/issues) · [Review changes](https://github.com/Pierreg99/Orion-Electron-Alternative/pulls)
 
