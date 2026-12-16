@@ -1,4 +1,5 @@
 use crate::{Capabilities, Error, MAX_REQUEST_BYTES};
+use std::sync::atomic::{AtomicU8, Ordering};
 pub const UNIX_URL: &str = "orion://localhost/";
 pub const WINDOWS_URL: &str = "http://orion.localhost/";
 pub const MAX_PER_SECOND: u8 = 8;
@@ -26,13 +27,11 @@ impl Gate {
 /// One-shot, fixed-slot event admission. No renderer-controlled allocation.
 /// Each signal can enter the native event loop at most once per view.
 #[derive(Default)]
-pub struct EventBudget { seen: u8 }
+pub struct EventBudget { seen: AtomicU8 }
 impl EventBudget {
-    pub fn claim(&mut self, slot: u8) -> bool {
+    pub fn claim(&self, slot: u8) -> bool {
         if slot >= 8 { return false; }
         let bit = 1u8 << slot;
-        if self.seen & bit != 0 { return false; }
-        self.seen |= bit;
-        true
+        self.seen.fetch_or(bit, Ordering::AcqRel) & bit == 0
     }
 }

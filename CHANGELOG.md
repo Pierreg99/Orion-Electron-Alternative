@@ -16,3 +16,6 @@ Detected independent OMEGA merge and dirty PR, verified 8 JS checks locally, add
 
 ## Astra / OMEGA reconciliation
 Unify shared root APIs and preserve both CLI names, independent wire formats, original tests, locks and documentation. Restore PR CI, add four coexistence regression tests. See docs/MERGE-RECONCILIATION.md.
+
+## Wave 05 repair – unified native regression
+Fixed the source of Wry Send/Sync E0277 using atomically claimed event slots and synchronized proxy; added three regressions and bounded DOM retry, plus startup diagnostics. Prior PR #2 already merged; successor draft only. See docs/WAVE-05-REPAIR.md.
