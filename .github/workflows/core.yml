@@ -28,3 +28,5 @@ jobs:
       - run: cargo run --locked --offline -- demo
       - run: cargo run --locked --offline --bin orion-core
       - run: node sdk/bridge.test.mjs
+      - name: Exported C ABI and binary wire process probe
+        run: python tools/verify_abi.py
