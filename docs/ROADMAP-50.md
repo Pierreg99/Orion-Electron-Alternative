@@ -1,15 +1,15 @@
 # 50 prioritized phases / 50 priorisierte Phasen
 
-Status A = authored, not tested; C = CI configured, not verified; O = open. No phase accepted without evidence. Sequence is dependency-first; only one bounded wave at a time.
+Status V = verified for the stated bounded scope; P = partial; A = authored, not tested; C = CI configured, not verified; O = open. No phase accepted without evidence. Sequence is dependency-first; only one bounded wave at a time.
 
 | ID | Deliverable | Status | Acceptance evidence |
 |---|---|---|---|
-| OR-01 | Core baseline | A | Runnable core baseline demonstration and relevant positive/negative tests at pinned commit |
-| OR-02 | Frame codec | A | Runnable frame codec demonstration and relevant positive/negative tests at pinned commit |
-| OR-03 | Window spec validation | A | Runnable window spec validation demonstration and relevant positive/negative tests at pinned commit |
-| OR-04 | Desktop CI | C | Successful Linux/Windows/macOS jobs at same commit |
-| OR-05 | Protocol interoperability | O | Runnable protocol interoperability demonstration and relevant positive/negative tests at pinned commit |
-| OR-06 | Window lifecycle state machine | O | Runnable window lifecycle state machine demonstration and relevant positive/negative tests at pinned commit |
+| OR-01 | Core baseline | V | Runnable core baseline demonstration and relevant positive/negative tests at pinned commit |
+| OR-02 | Frame codec | V | Runnable frame codec demonstration and relevant positive/negative tests at pinned commit |
+| OR-03 | Window spec validation | V | Runnable window spec validation demonstration and relevant positive/negative tests at pinned commit |
+| OR-04 | Desktop CI | V | Successful Linux/Windows/macOS jobs at same commit |
+| OR-05 | Protocol interoperability | V | Runnable protocol interoperability demonstration and relevant positive/negative tests at pinned commit |
+| OR-06 | Window lifecycle state machine | V | Runnable window lifecycle state machine demonstration and relevant positive/negative tests at pinned commit |
 | OR-07 | WebView2 host | O | Runnable webview2 host demonstration and relevant positive/negative tests at pinned commit |
 | OR-08 | WebKitGTK host | O | Runnable webkitgtk host demonstration and relevant positive/negative tests at pinned commit |
 | OR-09 | WKWebView macOS host | O | Runnable wkwebview macos host demonstration and relevant positive/negative tests at pinned commit |
@@ -19,9 +19,9 @@ Status A = authored, not tested; C = CI configured, not verified; O = open. No p
 | OR-13 | Navigation origin policy | O | Runnable navigation origin policy demonstration and relevant positive/negative tests at pinned commit |
 | OR-14 | Asset canonical confinement | O | Runnable asset canonical confinement demonstration and relevant positive/negative tests at pinned commit |
 | OR-15 | Symlink-safe asset open | O | Runnable symlink-safe asset open demonstration and relevant positive/negative tests at pinned commit |
-| OR-16 | IPC request IDs | O | Runnable ipc request ids demonstration and relevant positive/negative tests at pinned commit |
-| OR-17 | IPC authorization | O | Runnable ipc authorization demonstration and relevant positive/negative tests at pinned commit |
-| OR-18 | IPC transport | O | Runnable ipc transport demonstration and relevant positive/negative tests at pinned commit |
+| OR-16 | IPC request IDs | P | Runnable ipc request ids demonstration and relevant positive/negative tests at pinned commit |
+| OR-17 | IPC authorization | P | Runnable ipc authorization demonstration and relevant positive/negative tests at pinned commit |
+| OR-18 | IPC transport | P | Runnable ipc transport demonstration and relevant positive/negative tests at pinned commit |
 | OR-19 | IPC cancellation | O | Runnable ipc cancellation demonstration and relevant positive/negative tests at pinned commit |
 | OR-20 | Renderer API versioning | O | Runnable renderer api versioning demonstration and relevant positive/negative tests at pinned commit |
 | OR-21 | Window events | O | Runnable window events demonstration and relevant positive/negative tests at pinned commit |
@@ -54,3 +54,5 @@ Status A = authored, not tested; C = CI configured, not verified; O = open. No p
 | OR-48 | WASM bundle | O | Runnable wasm bundle demonstration and relevant positive/negative tests at pinned commit |
 | OR-49 | Benchmarks and security audit | O | Runnable benchmarks and security audit demonstration and relevant positive/negative tests at pinned commit |
 | OR-50 | Release acceptance | O | Runnable release acceptance demonstration and relevant positive/negative tests at pinned commit |
+
+Wave 03 evidence: run 49785027388, 49 Linux Rust tests; 3/3 desktop ABI jobs; 12/12 directed HELLO pairs in Runtime run 49785184817. V for core baseline, frame, desktop CI and HELLO interoperability only; full production/security/native coverage not implied. Wave 04 new SDK pending. Project-specific V limited to window validation/lifecycle or direct-child supervisor/header validation.
