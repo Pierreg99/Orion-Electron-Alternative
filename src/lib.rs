@@ -95,3 +95,6 @@ mod tests {
 
 pub mod wire;
 pub mod window;
+
+pub mod abi;
+pub mod lifecycle;
