@@ -4,7 +4,7 @@ Snapshot: 2026-12-16, baseline `6fb7d8490ad7ca6846e013d2535ab34db69fc1ab`. The [
 
 | Wave | Priority | Owner role (proposed) | Depends on | Phases | Acceptance |
 |---|---|---|---|---|---|
-| 07 | P0 | Native QA / security | CI snapshot | 017, 026, 024 | Retrieve exact Wave 06 Linux/macOS logs; reproduce failed steps; native close and trusted popup evidence per engine, structured schema allowlist and negative tests. CSP alone is not hostile frame isolation. |
+| 07 | P0 | Native QA / security | CI snapshot | 017, 026, 024 | Preserve verified X11 interactive close/popup; finish macOS replay if pending, reproduce any actual failed steps; obtain native close and trusted popup evidence on remaining engines, structured schema allowlist and negative tests. CSP alone is not hostile frame isolation. |
 | 08 | P1 | Desktop runtime | 7 | 018, 019, 031, 034, 035, 036, 037, 038 | Two independent windows with scoped permissions and close events; documented Electron subset, subscription disposal, menu/tray/dialog/clipboard opt-in tests. |
 | 09 | P1 | Runtime security | 7, 8 | 027, 028, 029, 030, 094 | Capability handles, OS sandbox threat model and actual platform tests, update trust model, independent review and bounded fuzz regressions; no shell or unrestricted filesystem bridge. |
 | 10 | P1 | Developer experience | 8, 9 | 039, 040, 041, 042, 043, 044, 045, 046, 047, 048, 049, 050 | Migration reference app; scaffold/dev/build/package path, Studio editor and logs, accessibility, inspector/profiler and reproducible E2E. |

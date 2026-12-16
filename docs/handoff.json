@@ -31,13 +31,15 @@
   "evidence": {
     "core_run": 49818731684,
     "native_run": 49818731635,
-    "native_status": "in_progress_at_snapshot",
+    "native_status": "windows_linux_pass_macos_queued",
     "windows": "pass",
-    "linux": "in_progress",
-    "macos": "not_run_at_inspection",
+    "linux": "pass_x11_interactive_and_wayland_standard",
+    "macos": "queued",
     "omega_pr": 6,
     "omega_run": 49796228010,
-    "omega_status": "separate_draft"
+    "omega_status": "separate_draft",
+    "linux_job": 153496081647,
+    "macos_job": 153497551196
   },
   "limits": {
     "max_parallel_workstreams": 2,
@@ -56,7 +58,7 @@
         "024"
       ],
       "depends": [],
-      "gate": "Retrieve exact Wave 06 Linux/macOS logs; reproduce failed steps; native close and trusted popup evidence per engine, structured schema allowlist and negative tests. CSP alone is not hostile frame isolation."
+      "gate": "Preserve verified X11 interactive close/popup; finish macOS replay if pending, reproduce any actual failed steps; obtain native close and trusted popup evidence on remaining engines, structured schema allowlist and negative tests. CSP alone is not hostile frame isolation."
     },
     {
       "wave": 8,

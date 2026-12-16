@@ -20,7 +20,7 @@ Native prototype (separate dependencies; Linux X11 requires GTK3/WebKitGTK 4.1; 
 ```sh
 cargo run --locked --manifest-path desktop/Cargo.toml
 ```
-Verified Wave 05 (0974254e): Windows, macOS, Linux X11 and headless Wayland native smoke passed. Wave 06 (c055efe8): 49 Rust tests and 8 JS assertions per platform, Windows native smoke passed; Linux interactive and macOS replay pending at the handoff snapshot. See [current evidence and blockers](docs/HANDOFF.md). Native IPC is read-only; no Node integration, shell execution or filesystem access. Not a drop-in replacement. No CEF, WASM execution, mobile, installer or signed update implementation yet. No measured performance claims.
+Verified Wave 05 (0974254e): Windows, macOS, Linux X11 and headless Wayland native smoke passed. Wave 06 (c055efe8): 49 Rust tests and 8 JS assertions per platform, Windows and Linux native smoke passed, including interactive X11 popup/close; macOS replay queued at refresh. See [current evidence and blockers](docs/HANDOFF.md). Native IPC is read-only; no Node integration, shell execution or filesystem access. Not a drop-in replacement. No CEF, WASM execution, mobile, installer or signed update implementation yet. No measured performance claims.
 
 [Report an issue](https://github.com/Pierreg99/Orion-Electron-Alternative/issues) · [Review changes](https://github.com/Pierreg99/Orion-Electron-Alternative/pulls)
 
