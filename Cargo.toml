@@ -3,5 +3,16 @@ name = "orion-core"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
+description = "Unified Astra and OMEGA Orion runtime foundation"
+default-run = "orion"
 
-[dependencies]
+[[bin]]
+name = "orion"
+path = "src/main.rs"
+
+[[bin]]
+name = "orion-core"
+path = "src/bin/omega.rs"
+
+[workspace]
+exclude = ["desktop"]

@@ -1,24 +1,10 @@
-# Architecture / Architektur
+# ADR-001: layered native runtime
+Baseline: 6eeffa6095ce0b71350f3c3dce426d767802debc (README only).
+Decision: independent Rust core; native Wry/Tao prototype with fixed direct dependencies in a separate workspace. Core build needs no network. CEF would improve renderer consistency but carries distribution/security/size overhead; an independent native renderer would require substantially more engineering. Reconsider using benchmark evidence, not theoretical numbers.
+Core renderer contract v1 is a Rust trait, not a stable binary ABI. Headless and the experimental native adapter implement it; the latter uses the read-only dispatcher. JS bridge accepts an injected transport and is not attached to the native WebView.
+Trust: native command capabilities must be owned by the host, never renderer input. Only exact read-only commands currently exist. The headless demo has no native IPC; the bundled desktop uses constrained native IPC and no external content. Navigation filter is prototype hardening, not a proven origin boundary. Native origin, frame, popup and resource policy tests are required before enabling IPC.
+References: https://docs.rs/wry/0.54.0/wry/ and https://docs.rs/tao/0.34.4/tao/
+Benchmark gate: identical local app, cold start 30 trials, aggregate process RSS, CPU idle 60 seconds, installation bytes including prerequisites, platform/version recorded. No metrics collected.
 
-## Wave 01
-Asset confinement and capability-gated IPC foundation; not a native webview yet.
-
-Asset-Pfadprüfung und Capability-IPC als Grundlage; noch keine native WebView.
-
-## Wave 02+
-Native WebView adapters: WebView2 (Windows), WKWebView (macOS/iOS), WebKitGTK (Linux), Android WebView; JS bridge with per-window origin checks; packaging and accessibility.
-
-## Platform strategy / Plattformstrategie
-- Windows, Linux, macOS: Rust core and native adapters; builds not verified.
-- Android: NDK/JNI and platform UI; planned.
-- iOS: static core and Swift/Objective-C adapter; planned.
-- Web: WASM-compatible pure core where applicable; filesystem, networking and native host operations require separate adapters.
-
-## Integration
-The four repositories remain independent. The JSON manifest records the proposed v0 contract, not implemented IPC. Versioned message schemas, limits, authentication and compatibility tests must precede cross-process integration. No default host execution. No external API costs or privileged installers.
-
-## Acceptance gates
-1. Compile and execute tests on Linux, Windows and macOS.
-2. Add integration fixtures and negative tests.
-3. Implement native platform adapters, measure feature parity.
-4. Verify package signing and rollback before release.
+## ADR-002: reconcile OMEGA and Astra
+One dependency-free root package retains both APIs and both executable names; desktop stays a separate workspace with the exact existing lock. Keep OMGA binary codec distinct from Astra's textual native protocol: no automatic capability translation, filesystem access or transport exposure. Root Error includes both original variant sets; downstream exhaustive matches may need updating. The OMEGA no-argument CLI output is retained on both executables. OMEGA's original ADR and Wave 02 notes are archived under docs/omega/; the two roadmaps remain distinct until semantic deduplication.

@@ -1,0 +1,105 @@
+name: Orion native platforms
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - 'src/**'
+      - 'studio/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orion-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    needs: windows
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev xvfb xauth weston
+      - name: Replay native dependency lock
+        run: |
+          echo '01254ebd8011c704f065e9e3db3a94a4ceaeaf6cd4f6fe7ed4a883cbe44ed57d  desktop/Cargo.lock' | sha256sum -c -
+          cargo build --locked --manifest-path desktop/Cargo.toml
+          git diff --exit-code -- desktop/Cargo.lock
+      - name: Native GUI smoke (X11)
+        run: |
+          set -o pipefail
+          GDK_BACKEND=x11 timeout 40s xvfb-run -a desktop/target/debug/orion-desktop --smoke | tee /tmp/orion-smoke.log
+          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_DOM_CONFIRMED' 'ORION_FRAME_CSP_OBSERVED' 'ORION_NAVIGATION_DENIED' 'ORION_LIFECYCLE_START_GUARD' 'ORION_LIFECYCLE_STOP_IDEMPOTENT' 'ORION_NATIVE_SMOKE_OK'; do
+            test "$(grep -Fxc "$marker" /tmp/orion-smoke.log)" = 1
+          done
+      - name: Native GUI smoke (Wayland headless)
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          export WAYLAND_DISPLAY=orion-wayland
+          weston --backend=headless-backend.so --socket="$WAYLAND_DISPLAY" --idle-time=0 --log="$XDG_RUNTIME_DIR/weston.log" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat "$XDG_RUNTIME_DIR/weston.log"; rm -rf "$XDG_RUNTIME_DIR"' EXIT
+          for i in $(seq 1 50); do
+            test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" && break
+            sleep 0.1
+          done
+          test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
+          unset DISPLAY
+          GDK_BACKEND=wayland timeout 40s desktop/target/debug/orion-desktop --smoke | tee /tmp/orion-wayland.log
+          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_DOM_CONFIRMED' 'ORION_FRAME_CSP_OBSERVED' 'ORION_NAVIGATION_DENIED' 'ORION_LIFECYCLE_START_GUARD' 'ORION_LIFECYCLE_STOP_IDEMPOTENT' 'ORION_NATIVE_SMOKE_OK'; do
+            test "$(grep -Fxc "$marker" /tmp/orion-wayland.log)" = 1
+          done
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify core and native build
+        shell: pwsh
+        run: |
+          cargo test --locked --offline
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo build --locked --manifest-path desktop/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --exit-code -- desktop/Cargo.lock
+      - name: Native WebView2 smoke
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath (Resolve-Path desktop/target/debug/orion-desktop.exe) -ArgumentList '--smoke' -PassThru -RedirectStandardOutput orion-out.log -RedirectStandardError orion-err.log
+          try {
+            if (-not $p.WaitForExit(40000)) { $p.Kill(); if (-not $p.WaitForExit(5000)) { throw 'Native smoke process did not terminate' }; throw 'Native smoke timeout' }
+            $p.Refresh()
+            if ($p.ExitCode -ne 0) { throw "Native smoke exit $($p.ExitCode)" }
+            foreach ($m in @('ORION_IPC Ping','ORION_IPC Version','ORION_IPC Rejected','ORION_DOM_CONFIRMED','ORION_FRAME_CSP_OBSERVED','ORION_NAVIGATION_DENIED','ORION_LIFECYCLE_START_GUARD','ORION_LIFECYCLE_STOP_IDEMPOTENT','ORION_NATIVE_SMOKE_OK')) {
+              if (@(Get-Content orion-out.log | Where-Object { $_ -ceq $m }).Count -ne 1) { throw "Missing or duplicate marker $m" }
+            }
+          } finally { if (-not $p.HasExited) { $p.Kill() }; Get-Content orion-out.log -ErrorAction SilentlyContinue; Get-Content orion-err.log -ErrorAction SilentlyContinue }
+  macos:
+    needs: linux
+    if: ${{ !cancelled() }}
+    runs-on: macos-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: cargo test --locked --offline
+      - run: cargo build --locked --manifest-path desktop/Cargo.toml
+      - run: git diff --exit-code -- desktop/Cargo.lock
+      - name: Native WKWebView smoke
+        run: |
+          set -o pipefail
+          desktop/target/debug/orion-desktop --smoke | tee /tmp/orion-smoke.log
+          for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_DOM_CONFIRMED' 'ORION_FRAME_CSP_OBSERVED' 'ORION_NAVIGATION_DENIED' 'ORION_LIFECYCLE_START_GUARD' 'ORION_LIFECYCLE_STOP_IDEMPOTENT' 'ORION_NATIVE_SMOKE_OK'; do
+            test "$(grep -Fxc "$marker" /tmp/orion-smoke.log)" = 1
+          done

@@ -1,7 +1,5 @@
-# Wave 02 / Entwicklungswelle 02
-
-Parent: 10a938ba5e5659fba2bcce7e6577c4ae24309363. Draft PR #1 read; no Actions runs for parent. Local cargo/rustc unavailable. New codec and tests authored; Validated platform-neutral window configuration; native window hosts not implemented.
-
-CI: bounded standard public-repository runners; no paid services or custom runners requested. Three OS jobs, sequential, 8 minutes each, read-only permissions. Rust stable, dependency-free lockfile authored (not locally generated). CI acceptance pending. Android/iOS/WASM native build and device checks NOT_RUN. No merge.
-
-DE: Quellcode und Regressionstests erstellt, keine bestandenen Builds behauptet. Alle 50 Phasen in ROADMAP-50.md, Nachweise verpflichtend. No agent execution claimed.
+# Wave 02 – Native renderer and constrained IPC
+Baseline PR #2 head 64f716e661d1f0397560320f3c230de6017cdfd8, core CI run 49444024944: 12 Rust tests, eight JS assertions, offline build and pong verified in job 152200386291.
+New code: native renderer owns Wry WebView and implements core Renderer v1; single-window lifecycle; GTK adapter on Linux. Exact custom scheme root, one bundled resource, deny navigation/popups, CSP with no network or frames; host-side fixed command allowlist, input byte limit and per-window 8 attempts/sec. Responses are fixed host scripts, no renderer-controlled code. This is intentionally not a general-purpose bridge; Wry request URI may reflect top-level page on some platforms, so no privileged commands until independent frame/origin verification. No OS sandbox claim.
+Native CI: one public Linux standard runner, bounded 18 min, Xvfb with no sandbox-disable flags. Lock generation only if absent, log exact generated lock for review/commit; subsequent builds must use --locked. No paid runners requested. Windows/macOS/Wayland unverified. Existing parallel OMEGA branch not touched.
+Acceptance: actual core and native logs; GUI smoke requires JavaScript-originated ping/version/negative probe. It does not prove pixel output, popup rejection, frame isolation or real hardware. No release or merge. Pending results.

@@ -1,19 +1,16 @@
-name: OMEGA core verification
+name: Orion unified core
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'src/**'
-      - 'Cargo.*'
-      - '.github/workflows/core.yml'
+    paths-ignore: ['docs/**', 'assets/**', 'README.md']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: omega-core-${{ github.ref }}
+  group: orion-core-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
+  regression:
     timeout-minutes: 8
     strategy:
       fail-fast: false
@@ -25,6 +22,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: rustc +stable --version
-      - run: cargo +stable test --locked --all-targets
-      - run: cargo +stable build --locked
+      - run: rustc --version && cargo --version && node --version
+      - run: cargo test --locked --offline --all-targets
+      - run: cargo build --locked --offline
+      - run: cargo run --locked --offline -- demo
+      - run: cargo run --locked --offline --bin orion-core
+      - run: node sdk/bridge.test.mjs

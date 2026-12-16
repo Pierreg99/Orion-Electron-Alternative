@@ -1,0 +1,2 @@
+# Federation boundary
+Future CPG package and CryPG-Signer integration requires versioned public schemas, verified signature algorithms, key ownership, rejection tests and independent compatibility checks. No external repositories read or modified in this wave. CryoComponents, CryoSoftwareLibrary, CryPGCompiler and CryPGRuntime are potential adapters only. Do not copy private source or credentials into this public repo.
