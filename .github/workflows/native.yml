@@ -1,12 +1,13 @@
 name: Orion native platforms
 on:
-  push:
-    branches: ['astra/orion-ultra-wave-01']
+  pull_request:
+    branches: [main]
     paths:
       - 'desktop/**'
       - 'src/**'
       - 'studio/**'
       - 'Cargo.toml'
+      - 'Cargo.lock'
       - '.github/workflows/native.yml'
   workflow_dispatch:
 permissions:
@@ -22,6 +23,8 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev xvfb xauth weston
       - name: Replay native dependency lock
         run: |
@@ -59,6 +62,8 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Verify core and native build
         shell: pwsh
         run: |
@@ -86,6 +91,8 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - run: cargo test --locked --offline
       - run: cargo build --locked --manifest-path desktop/Cargo.toml
       - run: git diff --exit-code -- desktop/Cargo.lock

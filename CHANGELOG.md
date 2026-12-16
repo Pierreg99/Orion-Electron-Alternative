@@ -13,3 +13,6 @@ Verified previous X11, Wayland and macOS native runs and Windows build; Windows 
 
 ## Wave 05 — isolated branch CI recovery
 Detected independent OMEGA merge and dirty PR, verified 8 JS checks locally, added branch-head push CI with sequential native jobs and required native lifecycle probes, improved Windows timeout output/cleanup. No merged-tree or new Rust/native result claimed. See docs/WAVE-05.md.
+
+## Astra / OMEGA reconciliation
+Unify shared root APIs and preserve both CLI names, independent wire formats, original tests, locks and documentation. Restore PR CI, add four coexistence regression tests. See docs/MERGE-RECONCILIATION.md.

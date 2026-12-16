@@ -7,7 +7,7 @@
 
 [Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE.md) · [Masterclass DE](docs/MASTERCLASS-DE.md) · [Masterclass EN](docs/MASTERCLASS-EN.md)
 
-<img src="assets/runtime.svg" width="42" alt="Runtime"/> **Wave 01** — dependency-free Rust CLI, versioned renderer trait, deny-by-default command dispatcher, injected JS bridge and read-only native desktop prototype.
+<img src="assets/runtime.svg" width="42" alt="Runtime"/> **Unified foundation** — Astra renderer, bounded native IPC and CLI plus OMEGA lexical asset validation, binary wire codec and platform-neutral window contract.
 
 ## Quickstart
 ```sh
@@ -18,10 +18,17 @@ node sdk/bridge.test.mjs
 ```
 Native prototype (separate dependencies; Linux X11 requires GTK3/WebKitGTK 4.1; Windows requires WebView2; macOS uses WKWebView):
 ```sh
-cargo run --manifest-path desktop/Cargo.toml
+cargo run --locked --manifest-path desktop/Cargo.toml
 ```
-Native build and display are **unverified**. No Node integration, no shell execution, no filesystem access, no native IPC exposed. Not a drop-in replacement. No CEF, WASM execution, mobile, installer or signed update implementation yet. No measured performance claims.
+Historical Wave 03: Linux X11, headless Wayland and macOS native smoke passed; Windows built but timed out. Unified revision remains unverified until its CI passes. Native IPC is read-only; no Node integration, shell execution or filesystem access. Not a drop-in replacement. No CEF, WASM execution, mobile, installer or signed update implementation yet. No measured performance claims.
 
 [Report an issue](https://github.com/Pierreg99/Orion-Electron-Alternative/issues) · [Review changes](https://github.com/Pierreg99/Orion-Electron-Alternative/pulls)
 
 License decision pending; no license grant is implied.
+
+## OMEGA compatibility / Kompatibilität
+`cargo run --locked --offline --bin orion-core` runs the original OMEGA CLI; `cargo run --locked --offline` retains the OMEGA no-argument output. The OMGA codec remains separate from native IPC; lexical asset validation does not establish filesystem confinement.
+
+[OMEGA contract](contracts/omega-foundation.v0.json) · [OMEGA roadmap](docs/ROADMAP-50.md) · [OMEGA verification](docs/VERIFICATION.md) · [Wire format](docs/WIRE-V1.md) · [Reconciliation evidence](docs/MERGE-RECONCILIATION.md)
+
+Federation: [OmegaMPP](https://github.com/Pierreg99/OmegaMPP) · [PHP-OM](https://github.com/Pierreg99/PHP-OM) · [Runtimes-OM](https://github.com/Pierreg99/Runtimes-OM).

@@ -4,6 +4,7 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.as_slice() {
+        [] => println!("Orion core {}", orion_core::dispatch("app.version", &["app.version"]).expect("fixed method")),
         [cmd] if cmd == "--version" => println!("orion {VERSION}"),
         [cmd] if cmd == "doctor" => {
             println!("core={VERSION} renderer_abi=1 native=not-probed");
