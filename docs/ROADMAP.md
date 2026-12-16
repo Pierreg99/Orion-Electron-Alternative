@@ -1,6 +1,6 @@
 # Orion ULTRA – 100-phase register
 
-States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrated in the baseline inventory, source inspection or core CI run 49443901280; not product/release acceptance. `IMPLEMENTED_UNVERIFIED` means source exists but native gate is unverified. `OPEN` is unimplemented. Wave 04 baseline: 23 accepted (including Windows build only, not Windows runtime); 3 implemented/unverified (017, 025, 026); 74 open. Wave 05 continuation: historical 23 accepted; 3 partial (017, 025, 026); 74 open. Unified 41 Rust/8 JS on all three platforms; native Linux X11/Wayland passes stronger smoke, Windows resource denied despite successful build, macOS pending. Resource routing fix and 4 regressions await new CI. Historical acceptance is not current release readiness.
+States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrated in the baseline inventory, source inspection or core CI run 49443901280; not product/release acceptance. `IMPLEMENTED_UNVERIFIED` means source exists but native gate is unverified. `OPEN` is unimplemented. Wave 04 baseline: 23 accepted (including Windows build only, not Windows runtime); 3 implemented/unverified (017, 025, 026); 74 open. Wave 06 baseline: 24 historical narrow gates accepted (including 025 host event budget and rate only); 2 partial (017, 026); 74 open. Wave 05 commit 0974254e passed 45 Rust and 8 JS per platform, all four native smoke environments, lock replay. Unified OMEGA descendant 7b634f42 passed 49 Rust and 8 JS per platform. X11 interactive popup and close probes added; new CI pending. Internal transport queues, hostile frame isolation and actual release remain open.
 
 ## Foundation
 
@@ -32,7 +32,7 @@ States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrate
 - 022 | ACCEPTED_WAVE02 | Connect native IPC transport | Gate: demonstrate the named result with reproducible evidence.
 - 023 | ACCEPTED_WAVE02 | Bind permissions to native window | Gate: demonstrate the named result with reproducible evidence.
 - 024 | OPEN | Validate structured payload schema | Gate: demonstrate the named result with reproducible evidence.
-- 025 | IMPLEMENTED_UNVERIFIED | Bound queues and rate | Gate: demonstrate the named result with reproducible evidence.
+- 025 | ACCEPTED_WAVE05 | Bound queues and rate | Gate: demonstrate the named result with reproducible evidence.
 - 026 | IMPLEMENTED_UNVERIFIED | Add navigation and popup tests | Gate: demonstrate the named result with reproducible evidence.
 - 027 | OPEN | Add file capability handles | Gate: demonstrate the named result with reproducible evidence.
 - 028 | OPEN | Add OS sandbox | Gate: demonstrate the named result with reproducible evidence.

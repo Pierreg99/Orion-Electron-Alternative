@@ -83,7 +83,8 @@ impl Renderer for NativeRenderer {
     fn stop(&mut self) { self.webview.take(); }
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let smoke = std::env::args().skip(1).any(|x| x == "--smoke");
+    let interactive = std::env::args().skip(1).any(|x| x == "--interactive-smoke");
+    let smoke = interactive || std::env::args().skip(1).any(|x| x == "--smoke");
     if smoke {
         std::thread::spawn(|| { std::thread::sleep(Duration::from_secs(32)); eprintln!("ORION_WATCHDOG startup/event-loop/teardown deadline"); std::process::exit(5); });
     }
@@ -102,6 +103,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let deadline = Instant::now() + Duration::from_secs(25);
     let mut observed = [false; 7];
     let mut finished = false;
+    let mut interactive_ready = false;
     eprintln!("ORION_STAGE event-loop-enter");
     event_loop.run(move |event, _, flow| {
         if finished { *flow = ControlFlow::Exit; return; }
@@ -131,20 +133,43 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
                 if smoke && observed[..3].iter().all(|x| *x) && index < 3 {
                     if let Some(view) = &renderer.webview {
-                        if let Err(e) = view.evaluate_script("window.orionSmoke()") { eprintln!("probe script: {e}"); std::process::exit(4); }
+                        if let Err(e) = view.evaluate_script(if interactive { "window.orionSmoke(true)" } else { "window.orionSmoke()" }) { eprintln!("probe script: {e}"); std::process::exit(4); }
                     }
                 }
             }
             Event::WindowEvent { window_id, event: WindowEvent::CloseRequested, .. } if window_id == renderer.window.id() => {
-                renderer.stop();
-                if smoke { std::process::exit(2); }
+                if interactive {
+                    println!("ORION_NATIVE_CLOSE_REQUEST");
+                    renderer.stop();
+                    renderer.stop();
+                    if renderer.webview.is_some() { std::process::exit(6); }
+                    println!("ORION_NATIVE_CLOSE_STOPPED");
+                    if !interactive_ready || !observed[6] {
+                        eprintln!("ORION_INTERACTIVE_INCOMPLETE {observed:?}");
+                        std::process::exit(7);
+                    }
+                    finished = true;
+                    println!("ORION_INTERACTIVE_SMOKE_OK");
+                } else {
+                    renderer.stop();
+                    if smoke { std::process::exit(2); }
+                }
                 *flow = ControlFlow::Exit;
             }
             _ => {}
         }
         // Popup callback may be suppressed by the engine before host dispatch.
         // Require DOM, CSP frame violation and navigation callback; report popup separately.
-        if smoke && observed[..6].iter().all(|x| *x) {
+        if interactive && observed[..6].iter().all(|x| *x) && !interactive_ready {
+            if let Some(view) = &renderer.webview {
+                if let Err(e) = view.evaluate_script("window.orionInteractive()") {
+                    eprintln!("interactive script: {e}"); std::process::exit(4);
+                }
+            } else { std::process::exit(4); }
+            interactive_ready = true;
+            println!("ORION_INTERACTIVE_READY");
+        }
+        if smoke && !interactive && observed[..6].iter().all(|x| *x) {
             finished = true;
             if !observed[6] { println!("ORION_POPUP_CALLBACK_NOT_OBSERVED"); }
             eprintln!("ORION_STAGE teardown-start");
