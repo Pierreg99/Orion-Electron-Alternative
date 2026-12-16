@@ -1,6 +1,6 @@
 # Orion ULTRA – 100-phase register
 
-States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrated in the baseline inventory, source inspection or core CI run 49443901280; not product/release acceptance. `IMPLEMENTED_UNVERIFIED` means source exists but native gate is unverified. `OPEN` is unimplemented. Wave 04 baseline: 23 accepted (including Windows build only, not Windows runtime); 3 implemented/unverified (017, 025, 026); 74 open. New head pending. Acceptance is not release readiness.
+States: `ACCEPTED_WAVE01` means the narrow named foundation gate was demonstrated in the baseline inventory, source inspection or core CI run 49443901280; not product/release acceptance. `IMPLEMENTED_UNVERIFIED` means source exists but native gate is unverified. `OPEN` is unimplemented. Wave 04 baseline: 23 accepted (including Windows build only, not Windows runtime); 3 implemented/unverified (017, 025, 026); 74 open. Wave 05: no additional acceptance; conflict with OMEGA main, isolated push CI and lifecycle probes pending. Acceptance is not release readiness.
 
 ## Foundation
 

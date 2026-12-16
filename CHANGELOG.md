@@ -10,3 +10,6 @@ Verified Wave 02 core and X11 logs, persisted the exact generated desktop lock, 
 
 ## Wave 04 – stronger smoke and Windows diagnostics
 Verified previous X11, Wayland and macOS native runs and Windows build; Windows runtime timed out. Added bounded per-view signal admission, six policy tests, DOM and browser-negative probes, startup/teardown diagnostics and independent watchdog. See docs/WAVE-04.md. New head pending.
+
+## Wave 05 — isolated branch CI recovery
+Detected independent OMEGA merge and dirty PR, verified 8 JS checks locally, added branch-head push CI with sequential native jobs and required native lifecycle probes, improved Windows timeout output/cleanup. No merged-tree or new Rust/native result claimed. See docs/WAVE-05.md.

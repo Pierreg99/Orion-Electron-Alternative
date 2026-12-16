@@ -85,6 +85,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("ORION_STAGE window-created");
     let mut renderer = NativeRenderer { window, webview: None, proxy: event_loop.create_proxy(), smoke };
     start_renderer(&mut renderer).map_err(|e| format!("start: {e:?}"))?;
+    if smoke {
+        if start_renderer(&mut renderer) != Err(Error::NotReady) || renderer.webview.is_none() {
+            return Err("native lifecycle double-start guard failed".into());
+        }
+        println!("ORION_LIFECYCLE_START_GUARD");
+    }
     let deadline = Instant::now() + Duration::from_secs(25);
     let mut observed = [false; 7];
     let mut finished = false;
@@ -135,6 +141,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if !observed[6] { println!("ORION_POPUP_CALLBACK_NOT_OBSERVED"); }
             eprintln!("ORION_STAGE teardown-start");
             renderer.stop();
+            renderer.stop();
+            if renderer.webview.is_some() {
+                eprintln!("native lifecycle double-stop failed");
+                std::process::exit(6);
+            }
+            println!("ORION_LIFECYCLE_STOP_IDEMPOTENT");
             eprintln!("ORION_STAGE teardown-end");
             println!("ORION_NATIVE_SMOKE_OK");
             *flow = ControlFlow::Exit;

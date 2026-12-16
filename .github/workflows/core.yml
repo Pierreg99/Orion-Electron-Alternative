@@ -1,6 +1,7 @@
 name: Orion core
 on:
-  pull_request:
+  push:
+    branches: ['astra/orion-ultra-wave-01']
     paths-ignore: ['docs/**', 'assets/**', 'README.md']
   workflow_dispatch:
 permissions:
