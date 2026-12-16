@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev xvfb xauth weston
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev xvfb xauth weston openbox wmctrl xdotool
       - name: Replay native dependency lock
         run: |
           echo '01254ebd8011c704f065e9e3db3a94a4ceaeaf6cd4f6fe7ed4a883cbe44ed57d  desktop/Cargo.lock' | sha256sum -c -
@@ -38,6 +38,8 @@ jobs:
           for marker in 'ORION_IPC Ping' 'ORION_IPC Version' 'ORION_IPC Rejected' 'ORION_DOM_CONFIRMED' 'ORION_FRAME_CSP_OBSERVED' 'ORION_NAVIGATION_DENIED' 'ORION_LIFECYCLE_START_GUARD' 'ORION_LIFECYCLE_STOP_IDEMPOTENT' 'ORION_NATIVE_SMOKE_OK'; do
             test "$(grep -Fxc "$marker" /tmp/orion-smoke.log)" = 1
           done
+      - name: Native X11 trusted gesture and window-manager close
+        run: timeout 45s xvfb-run -a bash desktop/tests/x11-interactive.sh desktop/target/debug/orion-desktop
       - name: Native GUI smoke (Wayland headless)
         run: |
           set -euo pipefail
