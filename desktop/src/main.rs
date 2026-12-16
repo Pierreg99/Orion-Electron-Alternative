@@ -1,5 +1,5 @@
 use std::{borrow::Cow, cell::RefCell, rc::Rc, sync::{Arc, Mutex}, time::{Duration, Instant}};
-use orion_core::{native_gate::{trusted_url, Gate, EventBudget, UNIX_URL, WINDOWS_URL}, start_renderer, Error, Renderer, RENDERER_ABI, VERSION, Capabilities};
+use orion_core::{native_gate::{trusted_url, trusted_resource, Gate, EventBudget, UNIX_URL, WINDOWS_URL}, start_renderer, Error, Renderer, RENDERER_ABI, VERSION, Capabilities};
 use tao::{event::{Event, WindowEvent}, event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy}, window::{Window, WindowBuilder}};
 use wry::{http::Response, NewWindowResponse, WebView, WebViewBuilder};
 
@@ -34,7 +34,7 @@ impl Renderer for NativeRenderer {
         let builder = WebViewBuilder::new()
             .with_devtools(false)
             .with_custom_protocol("orion".into(), move |_id, request| {
-                let allowed = request.method() == wry::http::Method::GET && trusted_url(&request.uri().to_string());
+                let allowed = trusted_resource(&request.uri().to_string(), request.method() == wry::http::Method::GET);
                 if smoke && protocol_log.claim(if allowed { 0 } else { 1 }) { eprintln!("ORION_PROTOCOL accepted={allowed}"); }
                 let (status, body) = if allowed { (200, HTML.as_bytes()) } else { (404, b"Not found".as_slice()) };
                 Response::builder().status(status).header("Content-Type","text/html; charset=utf-8")

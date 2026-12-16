@@ -43,3 +43,17 @@ fn concurrent_distinct_slots_have_no_lost_updates() {
     for h in handles { assert!(h.join().unwrap()); }
     for i in 0..8 { assert!(!budget.claim(i)); }
 }
+
+#[test]
+fn resource_root_only() { assert!(trusted_resource(UNIX_URL,true)); assert!(!trusted_resource(WINDOWS_URL,true)); }
+#[test]
+fn resource_requires_get() { assert!(!trusted_resource(UNIX_URL,false)); }
+#[test]
+fn resource_rejects_noncanonical_paths() {
+    for x in ["orion://localhost/blocked-frame","orion://localhost/?q=1","orion://localhost.evil/","orion://localhost:80/","orion://localhost/%2e","orion://user@localhost/","https://orion.localhost/","orion://localhost/#fragment"] { assert!(!trusted_resource(x,true),"{x}"); }
+}
+#[test]
+fn resource_policy_does_not_widen_ipc() {
+    let other=if cfg!(target_os="windows") { UNIX_URL } else { WINDOWS_URL };
+    assert_eq!(Gate::default().invoke(other,"v1:ping",0),Err(Error::Denied));
+}
