@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "repository": "Pierreg99/Orion-Electron-Alternative",
+  "source_sha": "6fb7d8490ad7ca6846e013d2535ab34db69fc1ab",
+  "code_evidence_sha": "c055efe8ddbaffc046368ef81af268e2fc7b1635",
+  "snapshot_date": "2026-12-16",
+  "goal": "Resume ORION ULTRA with evidence-first native regression, then complete prioritized remaining gates.",
+  "privacy_class": "public-repository",
+  "permissions": [
+    "read",
+    "analyze",
+    "propose-write"
+  ],
+  "allowed_paths": [
+    "desktop/",
+    "studio/",
+    "src/",
+    "tests/",
+    "sdk/",
+    "docs/",
+    "README.md",
+    ".github/workflows/"
+  ],
+  "acceptance": "Preserve 49 Rust tests and 8 JS assertions per platform, inspect full native logs and record actual popup and close evidence or blocker before next dependent wave.",
+  "progress": {
+    "accepted": 24,
+    "partial": 2,
+    "open": 74,
+    "remaining": 76
+  },
+  "evidence": {
+    "core_run": 49818731684,
+    "native_run": 49818731635,
+    "native_status": "windows_linux_pass_macos_queued",
+    "windows": "pass",
+    "linux": "pass_x11_interactive_and_wayland_standard",
+    "macos": "queued",
+    "omega_pr": 6,
+    "omega_run": 49796228010,
+    "omega_status": "separate_draft",
+    "linux_job": 153496081647,
+    "macos_job": 153497551196
+  },
+  "limits": {
+    "max_parallel_workstreams": 2,
+    "merge": false,
+    "release": false,
+    "paid_api": false
+  },
+  "waves": [
+    {
+      "wave": 7,
+      "priority": "P0",
+      "owner": "Native QA / security",
+      "ids": [
+        "017",
+        "026",
+        "024"
+      ],
+      "depends": [],
+      "gate": "Preserve verified X11 interactive close/popup; finish macOS replay if pending, reproduce any actual failed steps; obtain native close and trusted popup evidence on remaining engines, structured schema allowlist and negative tests. CSP alone is not hostile frame isolation."
+    },
+    {
+      "wave": 8,
+      "priority": "P1",
+      "owner": "Desktop runtime",
+      "ids": [
+        "018",
+        "019",
+        "031",
+        "034",
+        "035",
+        "036",
+        "037",
+        "038"
+      ],
+      "depends": [
+        7
+      ],
+      "gate": "Two independent windows with scoped permissions and close events; documented Electron subset, subscription disposal, menu/tray/dialog/clipboard opt-in tests."
+    },
+    {
+      "wave": 9,
+      "priority": "P1",
+      "owner": "Runtime security",
+      "ids": [
+        "027",
+        "028",
+        "029",
+        "030",
+        "094"
+      ],
+      "depends": [
+        7,
+        8
+      ],
+      "gate": "Capability handles, OS sandbox threat model and actual platform tests, update trust model, independent review and bounded fuzz regressions; no shell or unrestricted filesystem bridge."
+    },
+    {
+      "wave": 10,
+      "priority": "P1",
+      "owner": "Developer experience",
+      "ids": [
+        "039",
+        "040",
+        "041",
+        "042",
+        "043",
+        "044",
+        "045",
+        "046",
+        "047",
+        "048",
+        "049",
+        "050"
+      ],
+      "depends": [
+        8,
+        9
+      ],
+      "gate": "Migration reference app; scaffold/dev/build/package path, Studio editor and logs, accessibility, inspector/profiler and reproducible E2E."
+    },
+    {
+      "wave": 11,
+      "priority": "P1",
+      "owner": "Plugin runtime",
+      "ids": [
+        "051",
+        "052",
+        "053",
+        "054",
+        "055",
+        "056",
+        "057",
+        "058",
+        "059",
+        "060"
+      ],
+      "depends": [
+        9
+      ],
+      "gate": "Versioned manifest, bounded WASM runtime, fuel/memory limits, deny-by-default host imports, registry and adversarial tests."
+    },
+    {
+      "wave": 12,
+      "priority": "P2",
+      "owner": "Renderer engineering",
+      "ids": [
+        "061",
+        "062",
+        "063",
+        "064",
+        "065",
+        "066",
+        "067",
+        "068",
+        "069",
+        "070"
+      ],
+      "depends": [
+        9,
+        10
+      ],
+      "gate": "CEF feasibility and license decision, renderer negotiation and reproducible cold-start/RSS/CPU/package measurements; do not claim superiority without data."
+    },
+    {
+      "wave": 13,
+      "priority": "P1",
+      "owner": "Platform release",
+      "ids": [
+        "071",
+        "072",
+        "073",
+        "074",
+        "075",
+        "076",
+        "077",
+        "078",
+        "079",
+        "080"
+      ],
+      "depends": [
+        9,
+        10,
+        11
+      ],
+      "gate": "Platform-specific packages and upgrade/uninstall, real Android/iOS builds and lifecycle, signed manifests and native release checks. No distribution without license and release approval."
+    },
+    {
+      "wave": 14,
+      "priority": "P2",
+      "owner": "Federation",
+      "ids": [
+        "081",
+        "082",
+        "083",
+        "084",
+        "085",
+        "086",
+        "087",
+        "088",
+        "089",
+        "090"
+      ],
+      "depends": [
+        9,
+        11
+      ],
+      "gate": "Inspect actual versioned contracts, signed package import, opt-in adapters and SQLite/network policy; cross-repo integration with no private data export."
+    },
+    {
+      "wave": 15,
+      "priority": "P0",
+      "owner": "Release assurance",
+      "ids": [
+        "092",
+        "093",
+        "095",
+        "096",
+        "097",
+        "098",
+        "099"
+      ],
+      "depends": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "gate": "SBOM/license audit, updater rollback, DE/EN Masterclass, full target matrix and independent acceptance; no unresolved release blockers."
+    },
+    {
+      "wave": 16,
+      "priority": "P0",
+      "owner": "Maintainer approval",
+      "ids": [
+        "100"
+      ],
+      "depends": [
+        15
+      ],
+      "gate": "Explicit release approval only; publish nothing before authorization."
+    }
+  ]
+}
