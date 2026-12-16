@@ -1,5 +1,5 @@
-use std::{borrow::Cow, cell::RefCell, rc::Rc, time::{Duration, Instant}};
-use orion_core::{native_gate::{trusted_url, Gate, EventBudget, UNIX_URL, WINDOWS_URL}, start_renderer, Error, Renderer, RENDERER_ABI, VERSION, Capabilities};
+use std::{borrow::Cow, cell::RefCell, rc::Rc, sync::{Arc, Mutex}, time::{Duration, Instant}};
+use orion_core::{native_gate::{trusted_url, trusted_resource, Gate, EventBudget, UNIX_URL, WINDOWS_URL}, start_renderer, Error, Renderer, RENDERER_ABI, VERSION, Capabilities};
 use tao::{event::{Event, WindowEvent}, event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy}, window::{Window, WindowBuilder}};
 use wry::{http::Response, NewWindowResponse, WebView, WebViewBuilder};
 
@@ -9,10 +9,12 @@ const CSP: &str = "default-src 'none'; script-src 'nonce-orion-bundled'; style-s
 #[repr(u8)]
 enum Signal { Ping, Version, Rejected, Dom, Frame, Navigation, Popup }
 #[derive(Clone)]
-struct Emitter { proxy: EventLoopProxy<Signal>, budget: Rc<RefCell<EventBudget>> }
+struct Emitter { proxy: Arc<Mutex<EventLoopProxy<Signal>>>, budget: Arc<EventBudget> }
 impl Emitter {
     fn emit(&self, signal: Signal) {
-        if self.budget.borrow_mut().claim(signal as u8) { let _ = self.proxy.send_event(signal); }
+        if self.budget.claim(signal as u8) {
+            if let Ok(proxy) = self.proxy.lock() { let _ = proxy.send_event(signal); }
+        }
     }
 }
 struct NativeRenderer { window: Window, webview: Option<WebView>, proxy: EventLoopProxy<Signal>, smoke: bool }
@@ -20,17 +22,20 @@ impl Renderer for NativeRenderer {
     fn abi(&self) -> u16 { RENDERER_ABI }
     fn start(&mut self) -> Result<(), Error> {
         if self.webview.is_some() { return Err(Error::NotReady); }
-        let emitter = Emitter { proxy: self.proxy.clone(), budget: Rc::new(RefCell::new(EventBudget::default())) };
+        let emitter = Emitter { proxy: Arc::new(Mutex::new(self.proxy.clone())), budget: Arc::new(EventBudget::default()) };
         let nav = emitter.clone();
         let popup = emitter.clone();
         let start = Instant::now();
         let gate = Rc::new(RefCell::new(Gate::default()));
         let smoke = self.smoke;
+        let protocol_log = Arc::new(EventBudget::default());
+        let ipc_log = EventBudget::default();
         let url = if cfg!(target_os="windows") { WINDOWS_URL } else { UNIX_URL };
         let builder = WebViewBuilder::new()
             .with_devtools(false)
             .with_custom_protocol("orion".into(), move |_id, request| {
-                let allowed = request.method() == wry::http::Method::GET && trusted_url(&request.uri().to_string());
+                let allowed = trusted_resource(&request.uri().to_string(), request.method() == wry::http::Method::GET);
+                if smoke && protocol_log.claim(if allowed { 0 } else { 1 }) { eprintln!("ORION_PROTOCOL accepted={allowed}"); }
                 let (status, body) = if allowed { (200, HTML.as_bytes()) } else { (404, b"Not found".as_slice()) };
                 Response::builder().status(status).header("Content-Type","text/html; charset=utf-8")
                     .header("Content-Security-Policy", CSP).header("X-Content-Type-Options","nosniff")
@@ -48,7 +53,10 @@ impl Renderer for NativeRenderer {
             .with_ipc_handler(move |request| {
                 let uri = request.uri().to_string();
                 let body = request.body();
-                if gate.borrow_mut().admit(&uri, body, start.elapsed().as_secs()).is_err() { return; }
+                if let Err(err) = gate.borrow_mut().admit(&uri, body, start.elapsed().as_secs()) {
+                    if smoke && ipc_log.claim(0) { eprintln!("ORION_IPC_ADMISSION_DENIED {err:?} trusted_url={}", trusted_url(&uri)); }
+                    return;
+                }
                 let signal = match Capabilities::read_only().dispatch(body) {
                     Ok("pong") => Some(Signal::Ping),
                     Ok(value) if value == VERSION => Some(Signal::Version),
